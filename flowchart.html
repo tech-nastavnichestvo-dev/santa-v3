@@ -357,7 +357,7 @@
     letter-spacing: 0.04em;
     color: #1e293b;
   }
-  .zone-sub { font-size: 12.5px; color: var(--subtle); font-weight: 600; }
+  .zone-sub { font-size: 12.5px; color: var(--subtle); font-weight: 600; text-align: right; line-height: 1.35; }
 
   /* Grids with WIDE clean corridors for arrows & labels */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
@@ -944,7 +944,7 @@
       <section class="zone" data-zone="share">
         <div class="zone-head">
           <div class="zone-title">Этап 4 · Кабинет Санты и Шеринг (Развилка 3)</div>
-          <div class="zone-sub">6 дожимов делиться (+1ч / +24ч / +48ч) · При клике «Поделиться / Скопировать» → стоп шеринга и старт Основной Предзаписи</div>
+          <div class="zone-sub">6 дожимов делиться (+1ч / +24ч / +48ч)<br>При клике «Поделиться / Скопировать» → стоп шеринга и старт Основной Предзаписи</div>
         </div>
 
         <div class="grid-share-split">
@@ -1103,7 +1103,7 @@
       <section class="zone" data-zone="finish_and_rewards" style="margin-bottom:8px;">
         <div class="zone-head">
           <div class="zone-title">Этап 6 · Финал (Анкета 2 + Отдел продаж) и Параллельный трек наград за друзей (1–2 / 3 / 5+)</div>
-          <div class="zone-sub">В живой системе пороги наград: 3 и 5 друзей (не 2/5/10) · ⚠️ При заборе наград 3 и 5 друзей летят 2 сообщения за 5 секунд</div>
+          <div class="zone-sub">В живой системе пороги наград: 3 и 5 друзей (не 2/5/10)<br>⚠️ При заборе наград 3 и 5 друзей летят 2 сообщения за 5 секунд</div>
         </div>
 
         <div class="grid-final-split">
@@ -1243,10 +1243,10 @@ const EDGES = [
   { from: "cond_santa2", to: "#box_s5_safe", style: "no", label: "Не делился 48ч", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.5, bendAbs: 28 },
   { from: "cond_santa2", to: "#box_s5_email", style: "email", label: "Email ВСЕМ ⚠️", fromSide: "bottom", toSide: "top", offsetFrom: 0.82, offsetTo: 0.5, bendAbs: 28, labelOn: "end" },
 
-  // Zone 5 -> Zone 6 (clean 58px corridor between Zone 5 & Zone 6)
-  { from: "#box_s5_main", to: "#box_s6_finish", style: "yes", label: "ДА ✓ Анкета 2", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.35, bendAbs: 44 },
-  { from: "#box_s5_safe", to: "#box_s6_finish", style: "yes", label: "", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.65, bendAbs: 44 },
-  { from: "#box_s5_email", to: "#box_s6_reward", style: "reward", label: "Параллельно: друзья", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.5, bendAbs: 44 }
+  // Zone 5 -> Zone 6 (clean 58px corridor between Zone 5 & Zone 6; vertical drops routed strictly inside open center gate of Zone 6 header!)
+  { from: "#box_s5_main", to: "#box_s6_finish", style: "yes", label: "ДА ✓ Анкета 2", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.82, bendAbs: 44 },
+  { from: "#box_s5_safe", to: "#box_s6_finish", style: "yes", label: "", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.895, bendAbs: 44 },
+  { from: "#box_s5_email", to: "#box_s6_reward", style: "reward", label: "Параллельно: друзья", fromSide: "bottom", toSide: "top", offsetFrom: 0.5, offsetTo: 0.20, bendAbs: 44 }
 ];
 
 let state = {
